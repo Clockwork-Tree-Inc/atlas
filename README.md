@@ -39,8 +39,8 @@ Maturity has three rungs: **built + tested** (runs in this repo, tests pass),
 exercised on hardware, not in CI), and **not built**.
 
 Both the Python core **and** the Swift `AtlasCore` reach **built + tested**:
-**CI runs them on every push** — the backend suite (**788 tests**, on the pure-Python
-default *and* the native-Ursa path) plus the Swift core/parity suite (**313 tests**) on
+**CI runs them on every push** — the backend suite (on the pure-Python
+default *and* the native-Ursa path) plus the Swift core/parity suite on
 macOS. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 **Maturity: beta — open for testing** (not "finished"). The built core is real, tested, and
@@ -92,7 +92,7 @@ functional" as "liveness proven via ambient" — it is not.
   hash binding), validated against a live round. See `backend/atlas/beacon/drand.py`.
 
 Notes:
-- "**built + tested**" = passes in CI: 788 backend tests + the Swift `AtlasCore` suite (313 tests).
+- "**built + tested**" = passes in CI: the backend tests + the Swift `AtlasCore` suite.
   M2's liveness is tested **in simulation** (synthetic streams), not a real wearable; M5's PAD
   is tested over **depth/moiré summaries**, not a real camera.
 - "**device-only**" = needs a physical iPhone (Xcode, Secure Enclave, CoreBluetooth, camera).
@@ -174,7 +174,7 @@ Then explore:
 
 ```bash
 cd backend
-python -m pytest -q                   # the full test suite (940 tests)
+python -m pytest -q                   # the full test suite
 python -m atlas.net.node_server       # run a blind relay node (→ http://127.0.0.1:8787)
 python -m demos.demo_milestone1_text  # more demos in backend/demos/
 
